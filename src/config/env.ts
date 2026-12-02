@@ -24,6 +24,12 @@ const EnvSchema = z.object({
   UPSTASH_REDIS_REST_URL: optionalStr,
   UPSTASH_REDIS_REST_TOKEN: optionalStr,
 
+  /**
+   * Vercel Cron sends this as `Authorization: Bearer <CRON_SECRET>`. The keep-alive
+   * route refuses every request when it is unset, so it is never an open endpoint.
+   */
+  CRON_SECRET: optionalStr,
+
   GROQ_API_KEY: optionalStr,
   GROQ_MODEL: z.preprocess(blankToUndefined, z.string().min(1).default('openai/gpt-oss-20b')),
 
